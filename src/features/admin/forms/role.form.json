@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "feature": "admin",
+  "name": "role",
+  "title": "Rol",
+  "submitLabel": "Crear rol",
+  "action": {
+    "enabled": false,
+    "source": "example",
+    "name": "submit-role",
+    "access": "protected",
+    "roles": [],
+    "permissions": []
+  },
+  "items": [
+    {
+      "id": "code",
+      "name": "code",
+      "label": "Código",
+      "description": "Ejemplo: SUPERVISOR. No se puede cambiar después.",
+      "span": {
+        "base": 12,
+        "md": 5
+      },
+      "required": true,
+      "screenControl": true,
+      "kind": "text",
+      "inputType": "text",
+      "defaultValue": "",
+      "trim": true,
+      "uppercase": true,
+      "maxLength": 50,
+      "pattern": {
+        "source": "^[A-Z][A-Z0-9_]{1,49}$",
+        "message": "Usa de 2 a 50 mayúsculas, dígitos o guiones bajos, empezando por una letra."
+      }
+    },
+    {
+      "id": "name",
+      "name": "name",
+      "label": "Nombre",
+      "span": {
+        "base": 12,
+        "md": 7
+      },
+      "required": true,
+      "kind": "text",
+      "inputType": "text",
+      "defaultValue": "",
+      "trim": true,
+      "maxLength": 100
+    },
+    {
+      "id": "description",
+      "name": "description",
+      "label": "Descripción",
+      "span": {
+        "base": 12
+      },
+      "required": false,
+      "kind": "textarea",
+      "defaultValue": "",
+      "rows": 2,
+      "trim": true,
+      "maxLength": 255
+    },
+    {
+      "id": "permissions",
+      "name": "permissions",
+      "label": "Permisos",
+      "span": {
+        "base": 12
+      },
+      "required": false,
+      "screenControl": true,
+      "kind": "checkboxGroup",
+      "screenOptions": {
+        "valueFormat": "text",
+        "maxLength": 100
+      },
+      "options": [
+        {
+          "value": "users-read",
+          "label": "Consultar usuarios",
+          "description": "users:read"
+        },
+        {
+          "value": "users-manage",
+          "label": "Gestionar usuarios",
+          "description": "users:manage"
+        }
+      ],
+      "defaultValue": []
+    }
+  ],
+  "rules": []
+}

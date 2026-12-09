@@ -1,0 +1,7 @@
+# robots.txt
+User-agent: *
+Allow: /
+
+# Bloquear áreas internas de la app
+Disallow: /dashboard
+Disallow: /auth/ciudadania

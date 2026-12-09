@@ -1,0 +1,303 @@
+/* Tipografía y radios propios de cada estilo, con los valores de Relieve. Se declaran también en cada [data-style]
+   para que la vista previa de un estilo no herede los del documento. */
+:root,
+[data-style] {
+  --app-font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --app-font-features: "cv11", "ss01", "ss03";
+  --app-tracking: 0;
+  --heading-font: var(--app-font-sans);
+  --heading-weight: 600;
+  --heading-tracking: -0.012em;
+  --button-radius: var(--radius);
+  --card-radius: var(--radius);
+  --card-border: var(--border);
+  /* Sin valor, el botón primario usa el acento; los estilos con un color propio para la acción principal los definen. */
+  --primary-button: initial;
+  --primary-button-hover: initial;
+  --primary-button-foreground: initial;
+}
+
+.app-shell {
+  background: var(--shell-background);
+}
+
+.app-panel {
+  background: var(--panel-background);
+}
+
+@media (min-width: 1024px) {
+  .app-panel {
+    border: 1px solid var(--panel-border);
+    border-radius: var(--panel-radius);
+    box-shadow: var(--panel-shadow);
+  }
+}
+
+.app-headbar {
+  background: transparent;
+  border-color: var(--separator);
+}
+
+.app-headbar .headbar-notification-count {
+  top: -3px;
+  right: -3px;
+  box-shadow: 0 0 0 2px var(--content1);
+}
+
+.page-header__title {
+  font-family: var(--heading-font);
+  font-size: 1.375rem;
+  font-weight: var(--heading-weight);
+  line-height: 1.75rem;
+  letter-spacing: var(--heading-tracking);
+}
+
+.page-header__description,
+.page-header__description .typography {
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  color: var(--muted);
+}
+
+@media (min-width: 768px) {
+  .page-header__title {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+}
+
+.traditional-sidebar {
+  --sidebar-fg: var(--foreground);
+  --sidebar-muted: color-mix(in oklab, var(--muted) 82%, var(--foreground));
+  --sidebar-icon: var(--muted);
+  --sidebar-label: var(--muted);
+  --sidebar-border: var(--separator);
+  --sidebar-item-radius: calc(var(--radius) + 2px);
+  --sidebar-hover-bg: color-mix(in oklab, var(--content1) 55%, transparent);
+  --sidebar-active-bg: color-mix(in oklab, var(--accent) 14%, transparent);
+  --sidebar-active-fg: var(--foreground);
+  --sidebar-active-icon: var(--accent);
+  --sidebar-active-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 30%, transparent), 0 8px 22px -12px var(--glow-a);
+  --sidebar-search-bg: color-mix(in oklab, var(--content1) 60%, transparent);
+  --sidebar-search-border: var(--border);
+  --sidebar-search-border-hover: color-mix(in oklab, var(--accent) 40%, var(--border));
+  --sidebar-width: 248px;
+  --sidebar-resolved-width: var(--sidebar-width);
+
+  background: var(--shell-background);
+}
+
+.traditional-sidebar[data-collapsed="true"] {
+  --sidebar-resolved-width: 64px;
+}
+
+.traditional-sidebar :is(a, button):focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--accent) 70%, transparent);
+  outline-offset: -1px;
+}
+
+@media (min-width: 1024px) {
+  .traditional-sidebar {
+    padding-block: 0.5rem;
+    border-right-color: transparent;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .traditional-sidebar {
+    box-shadow: var(--overlay-shadow);
+  }
+}
+
+:is(
+  [data-style="minimal"],
+  [data-style="precision"],
+  [data-style="escenario"],
+  [data-style="galeria"],
+  [data-style="terminal"],
+  [data-style="comunidad"],
+  [data-style="estudio"]
+) {
+  --modal-radius: calc(var(--radius) * 2);
+  --field-hover: color-mix(in oklab, var(--field-background) 97%, var(--foreground) 3%);
+  --field-focus: var(--field-background);
+  --field-border-hover: color-mix(in oklab, var(--foreground) 22%, var(--field-border));
+
+  /* El logo va sobre un bloque de acento; su halo solo tiene sentido en Relieve. */
+  .sidebar-brand-mark svg > g[filter] {
+    display: none;
+  }
+
+  .app-headbar .headbar-action:not(.headbar-avatar-trigger) {
+    width: 2rem;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border-color: transparent;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--muted);
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .app-headbar .headbar-action:not(.headbar-avatar-trigger) svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .app-headbar .headbar-action:focus-visible,
+  .app-headbar .headbar-action[data-focus-visible="true"] {
+    border-color: transparent;
+    background: color-mix(in oklab, var(--foreground) 6%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent) 60%, transparent);
+  }
+
+  .accent-glow {
+    display: none;
+  }
+
+  .app-avatar {
+    background-color: color-mix(in oklab, var(--accent) 14%, var(--content2));
+    background-image: none;
+    color: color-mix(in oklab, var(--accent) 60%, var(--foreground));
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 18%, transparent) inset;
+  }
+
+  .app-profile-cover {
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--accent) 12%, var(--content2)),
+      color-mix(in oklab, var(--accent) 5%, var(--content2))
+    );
+  }
+
+  /* :where mantiene la especificidad baja para que data-elevation y data-border-tone sigan aplicando. */
+  :where(.card--default, .card--secondary, .card--tertiary) {
+    border-color: var(--card-border);
+    box-shadow: var(--surface-shadow-0);
+  }
+
+  :where(.card--transparent) {
+    border-color: var(--border);
+  }
+
+  .card--secondary {
+    background: var(--content2);
+  }
+
+  .card--tertiary {
+    background: var(--content3);
+  }
+
+  .card[data-hovered="true"],
+  .card[data-card-state="hovered"],
+  .card[data-pressable="true"]:hover,
+  .card[data-interactive="true"]:hover,
+  .card[role="button"]:hover {
+    background: color-mix(in oklab, var(--foreground) 3%, var(--content1));
+    border-color: color-mix(in oklab, var(--foreground) 24%, transparent);
+  }
+
+  .card[data-pressed="true"],
+  .card[data-card-state="pressed"],
+  .card[data-pressable="true"]:active,
+  .card[data-interactive="true"]:active,
+  .card[role="button"]:active {
+    background: color-mix(in oklab, var(--foreground) 6%, var(--content1));
+    box-shadow: none;
+  }
+
+  .card[aria-selected="true"],
+  .card[data-selected="true"],
+  .card[data-card-state="selected"] {
+    background: color-mix(in oklab, var(--accent) 5%, var(--content1));
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent) inset;
+  }
+
+  .card[aria-selected="true"]::after,
+  .card[data-selected="true"]::after,
+  .card[data-card-state="selected"]::after {
+    display: none;
+  }
+
+  .input,
+  .textarea,
+  .search-field__group,
+  .input-group,
+  .date-input-group,
+  .number-field__group,
+  .autocomplete__trigger,
+  .select__trigger,
+  .input-otp__slot {
+    background-color: var(--field-background);
+  }
+
+  .tabs:not(.tabs--secondary) > .tabs__list-container .tabs__list {
+    background-color: var(--default);
+    box-shadow: none;
+  }
+
+  .tabs:not(.tabs--secondary) .tabs__indicator {
+    background-color: var(--content1);
+    box-shadow: 0 0 0 1px var(--border);
+  }
+
+  .radio__control,
+  .radio[data-selected] .radio__control,
+  .radio:has(input:checked) .radio__control,
+  .checkbox__control,
+  .switch__control {
+    box-shadow: none;
+  }
+
+  .alert {
+    border-color: color-mix(in oklab, var(--alert-tone) 28%, var(--border));
+    background: color-mix(in oklab, var(--alert-tone) 7%, var(--content1));
+    box-shadow: none;
+  }
+
+  .alert__indicator,
+  .toast__indicator {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .table-root--primary {
+    border-color: var(--card-border);
+    border-radius: var(--card-radius);
+  }
+
+  .table__footer {
+    background-color: transparent;
+  }
+
+  .modal__dialog:not(.modal__dialog--full) {
+    border-radius: var(--modal-radius);
+  }
+
+  .drawer__dialog[data-placement="bottom"] {
+    border-start-start-radius: var(--modal-radius);
+    border-start-end-radius: var(--modal-radius);
+  }
+
+  .drawer__dialog[data-placement="top"] {
+    border-end-start-radius: var(--modal-radius);
+    border-end-end-radius: var(--modal-radius);
+  }
+
+  .drawer__content--sheet .drawer__dialog {
+    border-radius: var(--modal-radius);
+  }
+
+  .toast {
+    border-color: var(--border);
+    border-radius: var(--radius-2xl, calc(var(--radius) * 2));
+    box-shadow: var(--overlay-shadow);
+  }
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="application-name" content="Frontend ADAS 3" />
+    <meta name="description" content="Base React + Vite + Hono enfocada en features, server actions y agentes AI." />
+    <meta name="format-detection" content="telephone=no, date=no, email=no, address=no" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4F6F8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141A21" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Frontend ADAS 3" />
+    <meta property="og:title" content="Frontend ADAS 3" />
+    <meta property="og:description" content="Base React + Vite + Hono enfocada en features, server actions y agentes AI." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Frontend ADAS 3" />
+    <meta name="twitter:description" content="Base React + Vite + Hono enfocada en features, server actions y agentes AI." />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>Frontend ADAS 3</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      ;(() => {
+        const storageKey = 'app_theme_v3'
+        const lightThemes = [
+          'light',
+          'agetic-light',
+          'emerald-light',
+          'teal-light',
+          'navy-light',
+          'blue-light',
+          'indigo-light',
+          'purple-light',
+          'cerise-light',
+          'turquoise-light',
+          'cobalt-light',
+        ]
+        const darkThemes = [
+          'dark',
+          'agetic-dark',
+          'emerald-dark',
+          'teal-dark',
+          'navy-dark',
+          'blue-dark',
+          'indigo-dark',
+          'purple-dark',
+          'cerise-dark',
+          'turquoise-dark',
+          'cobalt-dark',
+        ]
+
+        const prefersDarkMode = globalThis.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false
+        let theme = 'system'
+        let lastTheme = 'light'
+
+        try {
+          const storedValue = globalThis.localStorage?.getItem(storageKey)
+
+          if (storedValue) {
+            const parsedValue = JSON.parse(storedValue)
+
+            if (typeof parsedValue?.theme === 'string') {
+              theme = parsedValue.theme
+            }
+
+            if (typeof parsedValue?.lastTheme === 'string') {
+              lastTheme = parsedValue.lastTheme
+            }
+          }
+        } catch {}
+
+        const getThemePair = currentTheme => {
+          const baseTheme = currentTheme === 'system' ? lastTheme : currentTheme
+          let index = lightThemes.indexOf(baseTheme)
+
+          if (index === -1) {
+            index = darkThemes.indexOf(baseTheme)
+          }
+
+          if (index === -1) {
+            index = 0
+          }
+
+          return [lightThemes[index], darkThemes[index]]
+        }
+
+        const [lightTheme, darkTheme] = getThemePair(theme)
+        const resolvedTheme = theme === 'system' ? (prefersDarkMode ? darkTheme : lightTheme) : theme
+        const root = document.documentElement
+
+        root.dataset.theme = resolvedTheme
+        root.classList.remove('light', 'dark')
+        root.classList.add(darkThemes.includes(resolvedTheme) ? 'dark' : 'light')
+
+        const styleStorageKey = 'app_visual_style_v1'
+        const visualStyles = ['relieve', 'minimal', 'precision', 'escenario', 'galeria', 'terminal', 'comunidad', 'estudio']
+        let visualStyle = 'escenario'
+
+        try {
+          const storedStyle = globalThis.localStorage?.getItem(styleStorageKey)
+
+          if (storedStyle) {
+            const parsedStyle = JSON.parse(storedStyle)
+
+            if (visualStyles.includes(parsedStyle?.style)) {
+              visualStyle = parsedStyle.style
+            }
+          }
+        } catch {}
+
+        root.dataset.style = visualStyle
+      })()
+    </script>
+    <script>
+      globalThis.import_meta_env = JSON.parse('"import_meta_env_placeholder"')
+    </script>
+    <script>
+      globalThis.__zod_globalConfig = { jitless: true }
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

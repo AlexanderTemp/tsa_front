@@ -1,0 +1,21 @@
+export const GENERIC_ERROR_MESSAGE = 'Ha ocurrido un error inesperado'
+export const INVALID_DATA_MESSAGE = 'Datos inválidos'
+export const AUTH_REQUIRED_MESSAGE = 'Autenticación requerida'
+export const AUTH_SERVICE_UNAVAILABLE_MESSAGE = 'El servicio de autenticación no está disponible'
+export const FORBIDDEN_MESSAGE = 'No tienes permisos para realizar esta acción'
+export const LOGIN_SUCCESS_MESSAGE = 'Inicio de sesión correcto'
+export const LOGOUT_SUCCESS_MESSAGE = 'Sesión cerrada correctamente'
+export const PROFILE_SUCCESS_MESSAGE = 'Perfil obtenido correctamente'
+export const ROLE_CHANGED_SUCCESS_MESSAGE = 'Rol actualizado correctamente'
+export const PASSWORD_UPDATED_SUCCESS_MESSAGE = 'Contraseña actualizada correctamente'
+export const PASSWORD_UPDATED_SESSION_CLOSED_MESSAGE =
+  'La contraseña se actualizó, pero no se pudo renovar la sesión. Ingresa nuevamente con la nueva contraseña.'
+
+export const FORM_REQUIRED_MESSAGE = 'Completa este campo.'
+export const EMAIL_INVALID_MESSAGE = 'Ingresa un correo válido.'
+export const maxLengthMessage = (max: number) => `Usa como máximo ${max} caracteres.`
+export const PASSWORD_MIN_LENGTH_MESSAGE = 'La contraseña debe tener al menos 8 caracteres'
+export const PASSWORD_MUST_HAVE_UPPER_MESSAGE = 'La contraseña debe incluir al menos una letra mayúscula'
+export const PASSWORD_MUST_HAVE_LOWER_MESSAGE = 'La contraseña debe incluir al menos una letra minúscula'
+export const PASSWORD_MUST_HAVE_NUMBER_MESSAGE = 'La contraseña debe incluir al menos un número'
+export const PASSWORD_MUST_HAVE_SPECIAL_MESSAGE = 'La contraseña debe incluir al menos un carácter especial'

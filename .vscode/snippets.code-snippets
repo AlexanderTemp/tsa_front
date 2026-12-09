@@ -1,0 +1,157 @@
+{
+  "Componente de React": {
+    "prefix": "component",
+    "scope": "typescriptreact",
+    "body": [
+      "type ${1:${TM_FILENAME_BASE/(?:^|[-.])(\\w)/${1:/upcase}/g}}Props = {",
+      "  ${2:title}: ${3:string}",
+      "}",
+      "",
+      "export function ${1}({ ${2} }: ${1}Props) {",
+      "  return <div>{${2}}</div>",
+      "}",
+      "$0"
+    ],
+    "description": "Componente con su tipo de props; el nombre sale del archivo"
+  },
+  "Hook de React": {
+    "prefix": "useHook",
+    "scope": "typescript,typescriptreact",
+    "body": ["export function ${1:${TM_FILENAME_BASE/-(\\w)/${1:/upcase}/g}}($2) {", "  $0", "}"],
+    "description": "Hook propio; el nombre sale del archivo (use-media-query → useMediaQuery)"
+  },
+  "Store de @xstate/store": {
+    "prefix": "store",
+    "scope": "typescript",
+    "body": [
+      "import { createStore } from '@xstate/store'",
+      "import { useSelector } from '@xstate/store-react'",
+      "",
+      "export type ${1/(.*)/${1:/capitalize}/}Snapshot = {",
+      "  ${2:value}: ${3:string}",
+      "}",
+      "",
+      "type ${1/(.*)/${1:/capitalize}/}Events = {",
+      "  set${2/(.*)/${1:/capitalize}/}: { value: ${3} }",
+      "  reset: undefined",
+      "}",
+      "",
+      "const initial${1/(.*)/${1:/capitalize}/}Snapshot: ${1/(.*)/${1:/capitalize}/}Snapshot = {",
+      "  ${2}: ${4:''},",
+      "}",
+      "",
+      "export const ${1:${TM_FILENAME_BASE/(\\.store$)|-(\\w)/${2:/upcase}/g}}Store = createStore<${1/(.*)/${1:/capitalize}/}Snapshot, ${1/(.*)/${1:/capitalize}/}Events, Record<string, never>>({",
+      "  context: initial${1/(.*)/${1:/capitalize}/}Snapshot,",
+      "  on: {",
+      "    set${2/(.*)/${1:/capitalize}/}: (context, event) => ({ ...context, ${2}: event.value }),",
+      "    reset: () => ({ ...initial${1/(.*)/${1:/capitalize}/}Snapshot }),",
+      "  },",
+      "})",
+      "",
+      "export const ${1}Actions = {",
+      "  set${2/(.*)/${1:/capitalize}/}(value: ${3}) {",
+      "    ${1}Store.trigger.set${2/(.*)/${1:/capitalize}/}({ value })",
+      "  },",
+      "  reset() {",
+      "    ${1}Store.trigger.reset()",
+      "  },",
+      "}",
+      "",
+      "export function use${1/(.*)/${1:/capitalize}/}Selector<Result>(selector: (snapshot: ${1/(.*)/${1:/capitalize}/}Snapshot) => Result) {",
+      "  return useSelector(${1}Store, snapshot => selector(snapshot.context))",
+      "}",
+      "$0"
+    ],
+    "description": "Store global con acciones imperativas y hook con selector, como los de src/shared/stores"
+  },
+  "Carga con SWR": {
+    "prefix": "useswr",
+    "scope": "typescript,typescriptreact",
+    "body": [
+      "function use${1:Permissions}() {",
+      "  return useSWR('${2:feature.key}', async () => {",
+      "    const result = await ${3:loadAction}()",
+      "    if (result.status === 'error') throw new Error(result.message)",
+      "    return result.data",
+      "  })",
+      "}"
+    ],
+    "description": "Hook que carga datos con una server action y SWR"
+  },
+  "Acción de fila con confirmación": {
+    "prefix": "rowaction",
+    "scope": "typescript,typescriptreact",
+    "body": [
+      "{",
+      "  icon: appIcons.action.${1:remove},",
+      "  id: '${2:delete}',",
+      "  isDanger: true,",
+      "  label: '${3:Eliminar}',",
+      "  onAction: () =>",
+      "    appToast.confirmAction(`${3} \\${${4:item}.${5:name}}`, {",
+      "      action: () => ${6:deleteAction}({ id: ${4}.id }),",
+      "      confirmLabel: '${3}',",
+      "      description: '${7:Esta acción no se puede deshacer.}',",
+      "      variant: '${8|danger,warning|}',",
+      "    }),",
+      "},"
+    ],
+    "description": "Opción de la columna de acciones de DataTable que confirma y ejecuta una server action"
+  },
+  "SectionCard": {
+    "prefix": "sectioncard",
+    "scope": "typescriptreact",
+    "body": ["<SectionCard description=\"${2:Descripción}\" title=\"${1:Título}\">", "  $0", "</SectionCard>"],
+    "description": "Bloque de contenido de una pantalla"
+  },
+  "Tooltip sobre la selección": {
+    "prefix": "tooltip",
+    "scope": "typescriptreact",
+    "body": ["<AppTooltip content=\"${1:Texto}\" placement=\"${2|top,bottom,left,right|}\">", "  ${TM_SELECTED_TEXT}$0", "</AppTooltip>"],
+    "description": "Envuelve el texto seleccionado en AppTooltip"
+  },
+  "useEffect": {
+    "prefix": "useeffect",
+    "scope": "typescriptreact",
+    "body": ["useEffect(() => {", "  $1", "}, [$2])"],
+    "description": "Efecto con sus dependencias"
+  },
+  "Recorrer una lista en JSX": {
+    "prefix": "arraymap",
+    "scope": "typescriptreact",
+    "body": ["{${1:items}.map(${2:item} => (", "  <${3:li} key={${2}.${4:id}}>$0</${3}>", "))}"],
+    "description": "map con key estable"
+  },
+  "Tipo de TypeScript": {
+    "prefix": "type",
+    "scope": "typescript,typescriptreact",
+    "body": ["type ${1:Name} = {", "  $0", "}"],
+    "description": "Tipo de objeto"
+  },
+  "Map de TypeScript": {
+    "prefix": "map",
+    "scope": "typescript,typescriptreact",
+    "body": ["const ${1:items} = new Map<${2:string}, ${3:string}>([", "  ['${4:key}', '${5:value}'],", "])"],
+    "description": "Map con valores iniciales"
+  },
+  "Prueba con bun:test": {
+    "prefix": "describe",
+    "scope": "typescript,typescriptreact",
+    "body": [
+      "import { describe, expect, test } from 'bun:test'",
+      "",
+      "describe('${1:módulo}', () => {",
+      "  test('${2:caso}', () => {",
+      "    $0",
+      "  })",
+      "})"
+    ],
+    "description": "Archivo de pruebas de tests/"
+  },
+  "Borde de prueba": {
+    "prefix": "styletest",
+    "scope": "typescriptreact",
+    "body": ["style={{ border: '1px red dashed' }}"],
+    "description": "Borde temporal para revisar el tamaño de un elemento"
+  }
+}

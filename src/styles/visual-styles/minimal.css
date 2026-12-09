@@ -1,0 +1,155 @@
+[data-style="minimal"] {
+  --shell-background: var(--minimal-shell);
+  --panel-background: var(--background);
+  --panel-radius: 0.75rem;
+
+  --radius: 0.5rem;
+  --field-radius: 0.5rem;
+
+  --glow-a: transparent;
+
+  --surface-shadow-0: none;
+  --surface-shadow: none;
+  --field-shadow: none;
+  /* Sombra vacía en lugar de `none`: va en una lista junto al halo de foco y de error. */
+  --field-inset-shadow: 0 0 0 0 transparent;
+  --field-focus-glow: 0 0 0 3px color-mix(in oklab, var(--accent) 20%, transparent);
+}
+
+/* Capas: --minimal-shell es el marco (sidebar), --background el panel de trabajo, --content1 las cards
+   y --content2 a --content4 las zonas secundarias, cada una distinguible de la anterior. */
+[data-style="minimal"].light,
+[data-style="minimal"][data-theme="light"] {
+  --minimal-shell: oklch(from var(--accent) 0.94 0.007 h);
+  --background: oklch(from var(--accent) 0.962 0.005 h);
+  --foreground: oklch(from var(--accent) 0.22 0.012 h);
+  --content1: oklch(from var(--accent) 0.998 0.0015 h);
+  --content2: oklch(from var(--accent) 0.948 0.006 h);
+  --content3: oklch(from var(--accent) 0.922 0.008 h);
+  --content4: oklch(from var(--accent) 0.885 0.009 h);
+  --muted: oklch(from var(--accent) 0.5 0.014 h);
+  --default: oklch(from var(--accent) 0.944 0.006 h);
+  --default-foreground: var(--foreground);
+  --field-background: var(--content1);
+  --field-foreground: var(--foreground);
+  --field-placeholder: oklch(from var(--accent) 0.62 0.012 h);
+  --field-border: oklch(from var(--accent) 0.86 0.008 h);
+  --border: oklch(from var(--accent) 0.3 0.02 h / 0.12);
+  --separator: oklch(from var(--accent) 0.3 0.02 h / 0.075);
+  --scrollbar: oklch(from var(--accent) 0.84 0.008 h);
+
+  --panel-border: oklch(from var(--accent) 0.3 0.02 h / 0.1);
+  --panel-shadow: 0 1px 2px 0 oklch(from var(--accent) 0.2 0.01 h / 0.05);
+  --surface-shadow-0: 0 1px 2px 0 oklch(from var(--accent) 0.2 0.01 h / 0.06);
+  --surface-shadow-1: 0 1px 2px 0 oklch(0.2 0.01 260 / 0.06), 0 6px 16px -10px oklch(0.2 0.01 260 / 0.14);
+  --surface-shadow-2: 0 1px 2px 0 oklch(0.2 0.01 260 / 0.06), 0 12px 32px -16px oklch(0.2 0.01 260 / 0.18);
+  --overlay-shadow: 0 0 0 1px var(--border), 0 16px 40px -12px oklch(0.2 0.01 260 / 0.2);
+
+  --minimal-sidebar-active-bg: var(--content1);
+  --minimal-sidebar-active-shadow: inset 0 0 0 1px var(--border), 0 1px 2px 0 oklch(from var(--accent) 0.2 0.01 h / 0.06);
+  --minimal-sidebar-search-bg: var(--content1);
+}
+
+[data-style="minimal"].dark,
+[data-style="minimal"][data-theme="dark"] {
+  --minimal-shell: oklch(from var(--accent) 0.14 0.005 h);
+  --background: oklch(from var(--accent) 0.165 0.006 h);
+  --foreground: oklch(from var(--accent) 0.94 0.006 h);
+  --content1: oklch(from var(--accent) 0.205 0.007 h);
+  --content2: oklch(from var(--accent) 0.24 0.008 h);
+  --content3: oklch(from var(--accent) 0.275 0.009 h);
+  --content4: oklch(from var(--accent) 0.31 0.01 h);
+  --muted: oklch(from var(--accent) 0.72 0.012 h);
+  --default: oklch(from var(--accent) 0.25 0.008 h);
+  --default-foreground: var(--foreground);
+  --field-background: oklch(from var(--accent) 0.18 0.007 h);
+  --field-foreground: var(--foreground);
+  --field-placeholder: oklch(from var(--accent) 0.56 0.01 h);
+  --field-border: oklch(from var(--accent) 0.34 0.01 h);
+  --border: oklch(from var(--accent) 0.92 0.02 h / 0.1);
+  --separator: oklch(from var(--accent) 0.92 0.02 h / 0.065);
+  --scrollbar: oklch(from var(--accent) 0.36 0.01 h);
+
+  --panel-border: oklch(from var(--accent) 0.92 0.02 h / 0.08);
+  --panel-shadow: none;
+  --surface-shadow-1: 0 1px 2px 0 oklch(0 0 0 / 0.24), 0 8px 20px -12px oklch(0 0 0 / 0.4);
+  --surface-shadow-2: 0 1px 2px 0 oklch(0 0 0 / 0.3), 0 16px 36px -16px oklch(0 0 0 / 0.5);
+  --overlay-shadow: 0 0 0 1px var(--border), 0 18px 44px -12px oklch(0 0 0 / 0.55);
+
+  --minimal-sidebar-active-bg: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --minimal-sidebar-active-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 5%, transparent);
+  --minimal-sidebar-search-bg: color-mix(in oklab, var(--foreground) 4%, transparent);
+}
+
+/* Navegadores sin relative color syntax: mismos pasos de luminosidad con tono neutro fijo. */
+@supports not (color: oklch(from red l c h)) {
+  [data-style="minimal"].light,
+  [data-style="minimal"][data-theme="light"] {
+    --minimal-shell: oklch(0.94 0.007 260);
+    --background: oklch(0.962 0.005 260);
+    --foreground: oklch(0.22 0.012 260);
+    --content1: oklch(0.998 0.0015 260);
+    --content2: oklch(0.948 0.006 260);
+    --content3: oklch(0.922 0.008 260);
+    --content4: oklch(0.885 0.009 260);
+    --muted: oklch(0.5 0.014 260);
+    --default: oklch(0.944 0.006 260);
+    --field-placeholder: oklch(0.62 0.012 260);
+    --field-border: oklch(0.86 0.008 260);
+    --border: oklch(0.3 0.02 260 / 0.12);
+    --separator: oklch(0.3 0.02 260 / 0.075);
+    --scrollbar: oklch(0.84 0.008 260);
+    --panel-border: oklch(0.3 0.02 260 / 0.1);
+    --panel-shadow: 0 1px 2px 0 oklch(0.2 0.01 260 / 0.05);
+    --minimal-sidebar-active-shadow: inset 0 0 0 1px var(--border), 0 1px 2px 0 oklch(0.2 0.01 260 / 0.06);
+  }
+
+  [data-style="minimal"].dark,
+  [data-style="minimal"][data-theme="dark"] {
+    --minimal-shell: oklch(0.14 0.005 260);
+    --background: oklch(0.165 0.006 260);
+    --foreground: oklch(0.94 0.006 260);
+    --content1: oklch(0.205 0.007 260);
+    --content2: oklch(0.24 0.008 260);
+    --content3: oklch(0.275 0.009 260);
+    --content4: oklch(0.31 0.01 260);
+    --muted: oklch(0.72 0.012 260);
+    --default: oklch(0.25 0.008 260);
+    --field-background: oklch(0.18 0.007 260);
+    --field-placeholder: oklch(0.56 0.01 260);
+    --field-border: oklch(0.34 0.01 260);
+    --border: oklch(0.92 0.02 260 / 0.1);
+    --separator: oklch(0.92 0.02 260 / 0.065);
+    --scrollbar: oklch(0.36 0.01 260);
+    --panel-border: oklch(0.92 0.02 260 / 0.08);
+  }
+}
+
+[data-style="minimal"] .traditional-sidebar {
+  --sidebar-muted: color-mix(in oklab, var(--muted) 78%, var(--foreground));
+  --sidebar-item-radius: 0.4375rem;
+  --sidebar-hover-bg: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --sidebar-active-bg: var(--minimal-sidebar-active-bg);
+  --sidebar-active-shadow: var(--minimal-sidebar-active-shadow);
+  --sidebar-search-bg: var(--minimal-sidebar-search-bg);
+  --sidebar-search-border-hover: color-mix(in oklab, var(--foreground) 22%, transparent);
+}
+
+[data-style="minimal"] .alert {
+  --alert-title-color: var(--foreground);
+  border-color: var(--border);
+  background: var(--content1);
+  box-shadow: var(--surface-shadow-0);
+}
+
+[data-style="minimal"] .toast__title {
+  color: var(--foreground);
+}
+
+[data-style="minimal"] .pagination__link[data-active="true"] {
+  --pagination-link-bg: var(--minimal-sidebar-active-bg);
+  --pagination-link-bg-hover: var(--minimal-sidebar-active-bg);
+  --pagination-link-bg-pressed: var(--minimal-sidebar-active-bg);
+  --pagination-link-fg: var(--foreground);
+  box-shadow: var(--minimal-sidebar-active-shadow);
+}

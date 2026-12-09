@@ -1,0 +1,233 @@
+[data-style="galeria"] {
+  --shell-background: var(--galeria-sidebar);
+  --panel-background: var(--background);
+  --panel-radius: 1rem;
+
+  --radius: 0.5rem;
+  --field-radius: 0.75rem;
+  --button-radius: 9999px;
+  --card-radius: 1.125rem;
+  --modal-radius: var(--card-radius);
+
+  --app-font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter Variable", Inter, "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --heading-font:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Variable", Inter, "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --app-font-features: normal;
+  --app-tracking: -0.012em;
+  --heading-weight: 700;
+  --heading-tracking: -0.022em;
+
+  --glow-a: transparent;
+  --surface-shadow-0: none;
+  --surface-shadow: none;
+  --panel-shadow: none;
+  --field-shadow: none;
+  /* Sombra vacía en lugar de `none`: va en una lista junto al halo de foco y de error. */
+  --field-inset-shadow: 0 0 0 0 transparent;
+  --field-focus-glow: 0 0 0 4px color-mix(in oklab, var(--accent) 30%, transparent);
+}
+
+[data-style="galeria"].light,
+[data-style="galeria"][data-theme="light"] {
+  --galeria-sidebar: #ebebf0;
+  --galeria-segment: #fdfdfd;
+  --galeria-fill: rgb(118 118 128 / 0.12);
+
+  --background: #f5f5f7;
+  --foreground: #1d1d1f;
+  --content1: #fdfdfd;
+  --content2: #f2f2f7;
+  --content3: #e5e5ea;
+  --content4: #d1d1d6;
+  --muted: #6e6e73;
+  --default: #e8e8ed;
+  --default-foreground: var(--foreground);
+  --field-background: #fdfdfd;
+  --field-foreground: var(--foreground);
+  --field-placeholder: #86868b;
+  --field-border: #d2d2d7;
+  --border: rgb(0 0 0 / 0.09);
+  --separator: rgb(60 60 67 / 0.12);
+  --scrollbar: #c7c7cc;
+
+  --panel-border: rgb(0 0 0 / 0.06);
+  --surface-shadow-1: 0 4px 14px -6px oklch(0.2 0 0 / 0.12);
+  --surface-shadow-2: 3px 5px 30px 0 oklch(0.2 0 0 / 0.16);
+  --overlay-shadow: 0 0 0 1px var(--border), 0 12px 32px -8px oklch(0.2 0 0 / 0.2);
+}
+
+[data-style="galeria"].dark,
+[data-style="galeria"][data-theme="dark"] {
+  --galeria-sidebar: #1c1c1e;
+  --galeria-segment: #636366;
+  --galeria-fill: rgb(118 118 128 / 0.24);
+
+  --background: #050505;
+  --foreground: #f5f5f7;
+  --content1: #1c1c1e;
+  --content2: #2c2c2e;
+  --content3: #3a3a3c;
+  --content4: #48484a;
+  --muted: #98989d;
+  --default: #2c2c2e;
+  --default-foreground: var(--foreground);
+  --field-background: #1c1c1e;
+  --field-foreground: var(--foreground);
+  --field-placeholder: #8e8e93;
+  --field-border: #38383a;
+  --border: rgb(255 255 255 / 0.1);
+  --separator: rgb(84 84 88 / 0.45);
+  --scrollbar: #48484a;
+
+  --panel-border: rgb(255 255 255 / 0.07);
+  --surface-shadow-1: 0 4px 14px -6px oklch(0.05 0 0 / 0.6);
+  --surface-shadow-2: 3px 5px 30px 0 oklch(0.05 0 0 / 0.7);
+  --overlay-shadow: 0 0 0 1px var(--border), 0 12px 32px -8px oklch(0.05 0 0 / 0.7);
+}
+
+[data-style="galeria"] .traditional-sidebar {
+  --sidebar-icon: var(--accent);
+  --sidebar-item-radius: 0.375rem;
+  --sidebar-hover-bg: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --sidebar-active-bg: var(--accent);
+  --sidebar-active-fg: var(--accent-foreground);
+  --sidebar-active-icon: var(--accent-foreground);
+  --sidebar-active-shadow: none;
+  --sidebar-search-bg: var(--galeria-fill);
+  --sidebar-search-border: transparent;
+  --sidebar-search-border-hover: transparent;
+}
+
+[data-style="galeria"] .sidebar-group-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+[data-style="galeria"] .app-headbar .headbar-action:not(.headbar-avatar-trigger) {
+  border-radius: 9999px;
+}
+
+[data-style="galeria"] .page-header__title {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+
+[data-style="galeria"] .search-field__group {
+  border-color: transparent;
+  border-radius: 0.625rem;
+  background-color: var(--galeria-fill);
+}
+
+[data-style="galeria"] .tabs:not(.tabs--secondary) > .tabs__list-container,
+[data-style="galeria"] .tabs:not(.tabs--secondary) > .tabs__list-container .tabs__list {
+  border-radius: 0.5625rem;
+}
+
+[data-style="galeria"] .tabs:not(.tabs--secondary) > .tabs__list-container .tabs__list {
+  padding: 0.125rem;
+  border-color: transparent;
+  background-color: var(--galeria-fill);
+}
+
+[data-style="galeria"] .tabs:not(.tabs--secondary) .tabs__tab,
+[data-style="galeria"] .tabs:not(.tabs--secondary) .tabs__indicator {
+  border-radius: 0.4375rem;
+}
+
+[data-style="galeria"] .tabs:not(.tabs--secondary) .tabs__indicator {
+  border-color: transparent;
+  background-color: var(--galeria-segment);
+  box-shadow:
+    0 3px 8px 0 oklch(0.05 0 0 / 0.12),
+    0 3px 1px 0 oklch(0.05 0 0 / 0.04);
+}
+
+[data-style="galeria"] .table__column {
+  background: transparent;
+  font-weight: 600;
+  letter-spacing: var(--app-tracking);
+  text-transform: none;
+}
+
+[data-style="galeria"]
+  :is(
+    .popover,
+    .select__popover,
+    .combo-box__popover,
+    .autocomplete__popover,
+    .dropdown__popover,
+    .date-picker__popover,
+    .date-range-picker__popover,
+    .color-picker__popover,
+    .toast
+  ) {
+  border-radius: 0.625rem;
+}
+
+[data-style="galeria"] :is(.menu-item, .list-box-item, .dropdown-item) {
+  border-radius: 0.375rem;
+}
+
+[data-style="galeria"] .dropdown-item-icon {
+  background: transparent;
+}
+
+[data-style="galeria"] :is(.menu-item, .list-box-item):is([data-hovered="true"], [data-focus-visible="true"]),
+[data-style="galeria"] .dropdown-item:is(:hover, :focus-visible) {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+[data-style="galeria"] :is(.menu-item--danger, .list-box-item--danger):is([data-hovered="true"], [data-focus-visible="true"]),
+[data-style="galeria"] .dropdown-item[data-danger]:is(:hover, :focus-visible) {
+  background-color: var(--danger);
+  color: var(--danger-foreground);
+}
+
+[data-style="galeria"] :is(.menu-item, .list-box-item):is([data-hovered="true"], [data-focus-visible="true"]) *,
+[data-style="galeria"] .dropdown-item:is(:hover, :focus-visible) * {
+  color: inherit;
+}
+
+[data-style="galeria"] .alert {
+  border-color: transparent;
+  border-radius: var(--field-radius);
+  background: color-mix(in oklab, var(--alert-tone) 12%, var(--content1));
+}
+
+[data-style="galeria"] .app-tooltip {
+  border-color: var(--border);
+  border-radius: 0.3125rem;
+  background: var(--content1);
+}
+
+[data-style="galeria"] :is(.app-tooltip [data-slot="overlay-arrow"], .app-tooltip__arrow) {
+  display: none;
+}
+
+[data-style="galeria"] .app-tooltip__inner {
+  padding: 0.25rem 0.5rem;
+  font-weight: 400;
+}
+
+[data-style="galeria"] .pagination__link[data-active="true"] {
+  --pagination-link-bg: var(--accent);
+  --pagination-link-bg-hover: var(--accent);
+  --pagination-link-bg-pressed: var(--accent);
+  --pagination-link-fg: var(--accent-foreground);
+  box-shadow: none;
+}
+
+[data-style="galeria"] .app-profile-cover {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--accent) 18%, var(--content2)),
+    color-mix(in oklab, var(--accent) 4%, var(--content2))
+  );
+}
+
+/* Los tonos de estado del ítem activo no contrastan sobre el acento: toman el color de su texto. */
+[data-style="galeria"] .traditional-sidebar [aria-current="page"] > span:not([data-slot="chip"]) * {
+  color: inherit;
+}

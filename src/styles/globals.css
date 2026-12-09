@@ -1,0 +1,207 @@
+@layer theme, base, components, utilities;
+
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "tailwindcss";
+@import "@heroui/styles";
+@import "./themes/adas-theme.css" layer(theme);
+@import "./heroui.css";
+@import "./visual-styles.css";
+@import "./visual-styles/minimal.css";
+@import "./visual-styles/precision.css";
+@import "./visual-styles/escenario.css";
+@import "./visual-styles/galeria.css";
+@import "./visual-styles/terminal.css";
+@import "./visual-styles/comunidad.css";
+@import "./visual-styles/estudio.css";
+@import "./markdown.css";
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  background-color: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--app-font-sans);
+  font-feature-settings: var(--app-font-features);
+  letter-spacing: var(--app-tracking);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: color-mix(in oklab, var(--accent) 35%, transparent);
+  color: var(--foreground);
+}
+
+/* Con scrollbar-width o scrollbar-color, Chrome ignora ::-webkit-scrollbar y usa su barra nativa, que puede ser la
+   superpuesta que se oculta aunque el cursor esté encima. Las propiedades estándar quedan para los navegadores sin
+   ::-webkit-scrollbar, y en el resto las de HeroUI vuelven a auto. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: var(--scrollbar) transparent;
+    scrollbar-width: thin;
+  }
+}
+
+@supports selector(::-webkit-scrollbar) {
+  :root,
+  [data-theme] {
+    --scrollbar-width: auto;
+    --scrollbar-color: auto;
+  }
+}
+
+*::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in oklab, var(--scrollbar) 70%, var(--foreground) 30%);
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background-color: color-mix(in oklab, var(--scrollbar) 50%, var(--foreground) 50%);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Fuera de @layer: debe ganar a la regla global de scrollbars sobre `*`. */
+.sticky-toolbar {
+  background-color: color-mix(in oklab, var(--content1) 86%, transparent);
+  backdrop-filter: blur(14px) saturate(1.15);
+  scrollbar-width: none;
+}
+
+.sticky-toolbar::-webkit-scrollbar {
+  display: none;
+}
+
+@layer utilities {
+  /* Tono de éxito apto para texto pequeño (4.5:1) en temas claros y oscuros. */
+  .text-success-strong {
+    color: color-mix(in oklab, var(--success) 55%, var(--foreground));
+  }
+
+  .shadow-surface {
+    box-shadow: var(--surface-shadow);
+  }
+
+  .shadow-overlay {
+    box-shadow: var(--overlay-shadow);
+  }
+
+  .navigation-progress {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 2147483647;
+    height: 1px;
+    overflow: visible;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease;
+  }
+
+  .navigation-progress[data-visible="true"] {
+    opacity: 1;
+  }
+
+  .navigation-progress__bar {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, color-mix(in oklab, var(--accent) 72%, transparent), var(--accent)), var(--accent);
+    box-shadow:
+      0 0 10px color-mix(in oklab, var(--accent) 42%, transparent),
+      0 0 26px color-mix(in oklab, var(--accent) 22%, transparent);
+    transform: scaleX(var(--navigation-progress-value, 0));
+    transform-origin: left center;
+    transition: transform 180ms ease-out;
+    will-change: transform;
+  }
+
+  .navigation-progress[data-status="loading"] .navigation-progress__bar {
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.22, 0.8, 0.16, 1);
+  }
+
+  .navigation-progress[data-status="complete"] .navigation-progress__bar {
+    transition: transform 180ms ease-out;
+  }
+
+  .navigation-progress__peg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: block;
+    width: 160px;
+    height: 100%;
+    border-radius: inherit;
+    box-shadow:
+      0 0 18px color-mix(in oklab, var(--accent) 78%, transparent),
+      0 0 44px color-mix(in oklab, var(--accent) 34%, transparent);
+    opacity: 0.95;
+    transform: rotate(2deg) translateY(-1px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .navigation-progress,
+    .navigation-progress__bar {
+      transition-duration: 1ms;
+    }
+
+    .navigation-progress[data-status="loading"] .navigation-progress__bar {
+      transform: scaleX(0.9);
+    }
+  }
+
+  .app-avatar {
+    background-color: color-mix(in oklab, var(--content2) 88%, var(--accent) 12%);
+    background-image: var(--avatar-overlay);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.12) inset,
+      0 10px 28px -16px var(--glow-a);
+  }
+
+  .app-profile-cover {
+    background:
+      radial-gradient(70% 140% at 8% 100%, color-mix(in oklab, var(--accent) 34%, transparent), transparent 70%),
+      radial-gradient(55% 110% at 92% 0%, color-mix(in oklab, var(--accent) 20%, transparent), transparent 70%),
+      linear-gradient(120deg, color-mix(in oklab, var(--accent) 14%, var(--content2)), var(--content3));
+  }
+
+  .app-profile-cover[data-empty]::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background-image: radial-gradient(circle, color-mix(in oklab, var(--foreground) 16%, transparent) 1px, transparent 1.5px);
+    background-size: 18px 18px;
+    mask-image: linear-gradient(100deg, #000 10%, transparent 75%);
+  }
+}

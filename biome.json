@@ -1,0 +1,250 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.7/schema.json",
+  "files": {
+    "includes": ["src/**/*", "server/**/*", "shared/**/*", "scripts/**/*", "tests/**/*", "*.ts", "*.tsx", "!server/generated/nbase-*"]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineEnding": "lf",
+    "lineWidth": 140
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "jsxQuoteStyle": "double",
+      "semicolons": "asNeeded",
+      "trailingCommas": "es5",
+      "arrowParentheses": "asNeeded"
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "correctness": {
+        "useExhaustiveDependencies": "warn"
+      },
+      "style": {
+        "useImportType": "warn",
+        "useNamingConvention": {
+          "level": "warn",
+          "options": {
+            "strictCase": false
+          }
+        }
+      },
+      "suspicious": {
+        "noExplicitAny": "off"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["tests/**"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noComponentHookFactories": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/**/*",
+        "!src/app/modal/**/*",
+        "!src/shared/ui/dropdown/**/*",
+        "!src/shared/ui/error/**/*",
+        "!src/shared/ui/form/**/*",
+        "!src/shared/ui/icon/**/*",
+        "!src/shared/ui/markdown/**/*",
+        "!src/shared/ui/page/**/*",
+        "!src/shared/ui/search/**/*",
+        "!src/shared/ui/toast/**/*",
+        "!src/shared/ui/tooltip/**/*",
+        "!src/shared/ui/checkbox-matrix.tsx",
+        "!src/shared/ui/data-table.tsx",
+        "!src/shared/ui/data-table-columns.tsx",
+        "!src/shared/ui/kbd.tsx",
+        "!src/features/demo/catalog/**/*",
+        "!src/dev/**/*"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@server", "@server/**"],
+                    "message": "Client files under src/ cannot import server modules. Move shared code to shared/."
+                  },
+                  {
+                    "group": ["@tiptap/*", "@tiptap/**"],
+                    "message": "Usa FormRichTextEditor desde '@/shared/ui/form/form-rich-text-editor' en lugar de importar Tiptap fuera de src/shared/ui/form."
+                  }
+                ],
+                "paths": {
+                  "@iconify/react": {
+                    "message": "Usa AppIcon desde '@/shared/ui/icon' en lugar de importar Iconify directamente fuera de src/shared/ui/icon."
+                  },
+                  "@iconify/react/dist/offline": {
+                    "message": "Usa AppIcon y registerAppIconCollections desde '@/shared/ui/icon' en lugar de importar utilidades offline directamente fuera de src/shared/ui/icon."
+                  },
+                  "@heroui/react": {
+                    "importNames": [
+                      "Autocomplete",
+                      "Checkbox",
+                      "CheckboxGroup",
+                      "DateField",
+                      "DatePicker",
+                      "DateRangePicker",
+                      "Dropdown",
+                      "FieldError",
+                      "Input",
+                      "InputOTP",
+                      "Kbd",
+                      "Label",
+                      "Modal",
+                      "NumberField",
+                      "Radio",
+                      "RadioGroup",
+                      "Select",
+                      "Slider",
+                      "Switch",
+                      "Table",
+                      "Toast",
+                      "ToastProvider",
+                      "ToastQueue",
+                      "TextArea",
+                      "TextField",
+                      "TimeField",
+                      "toast",
+                      "toastQueue"
+                    ],
+                    "message": "Usa los componentes de src/shared/ui (wrappers de formulario, DataTable, AppKbd, DropdownResponsive, defineFeatureModal, appToast) en lugar de importar estas primitivas de HeroUI directamente."
+                  },
+                  "match-sorter": {
+                    "message": "Mantén el ranking de la búsqueda centralizado en '@/shared/ui/search/app-search' y el registro de búsqueda."
+                  },
+                  "cmdk": {
+                    "message": "Usa AppSearch desde '@/shared/ui/search/app-search' en lugar de importar cmdk directamente fuera de src/shared/ui/search."
+                  },
+                  "react-helmet-async": {
+                    "importNames": ["Helmet", "HelmetProvider"],
+                    "message": "Usa PageMetadata y PageMetadataProvider desde '@/shared/ui/page' en lugar de importar Helmet directamente fuera de src/shared/ui/page."
+                  },
+                  "react-dropzone": {
+                    "message": "Usa FormFileField desde '@/shared/ui/form/form-file-field' en lugar de importar react-dropzone directamente fuera de src/shared/ui/form."
+                  },
+                  "react-error-boundary": {
+                    "message": "Usa AppErrorBoundary desde '@/shared/ui/error/app-error-boundary' en lugar de importar react-error-boundary directamente fuera de src/shared/ui/error."
+                  },
+                  "react-hook-form": {
+                    "importNames": ["Controller", "FormProvider", "useController", "useForm", "useFormContext"],
+                    "message": "Usa AppForm y los wrappers compartidos desde '@/shared/ui/form' en lugar de usar react-hook-form directamente fuera de src/shared/ui/form."
+                  },
+                  "react-markdown": {
+                    "message": "Usa Markdown desde '@/shared/ui/markdown/markdown' en lugar de importar react-markdown directamente fuera de src/shared/ui/markdown."
+                  },
+                  "rehype-raw": {
+                    "message": "Mantén la configuración de markdown centralizada en '@/shared/ui/markdown/markdown'."
+                  },
+                  "rehype-sanitize": {
+                    "message": "Mantén la configuración de markdown centralizada en '@/shared/ui/markdown/markdown'."
+                  },
+                  "rehype-slug": {
+                    "message": "Mantén la configuración de markdown centralizada en '@/shared/ui/markdown/markdown'."
+                  },
+                  "remark-gemoji": {
+                    "message": "Mantén la configuración de markdown centralizada en '@/shared/ui/markdown/markdown'."
+                  },
+                  "remark-gfm": {
+                    "message": "Mantén la configuración de markdown centralizada en '@/shared/ui/markdown/markdown'."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/dev/**/*"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@server", "@server/**"],
+                    "message": "Client files under src/ cannot import server modules. Move shared code to shared/."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["server/**/*", "server.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/", "@/**"],
+                    "message": "Server files cannot import client modules from src/. Move shared code to shared/."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["shared/**/*"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@shared", "@shared/**"],
+                    "message": "Files inside shared/ must use relative imports instead of the @shared alias."
+                  },
+                  {
+                    "group": ["@/", "@/**", "@server", "@server/**"],
+                    "message": "Files inside shared/ cannot import client or server modules."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  }
+}

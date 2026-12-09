@@ -1,0 +1,21 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" fill="currentColor" role="img" aria-label="Icono de tres líneas">
+  <defs>
+    <filter id="soft-glow" x="-80%" y="-80%" width="260%" height="260%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="7" result="blur" />
+    </filter>
+  </defs>
+
+  <!-- Glow: inherits the same fill/color as the main bars -->
+  <g opacity="0.54" filter="url(#soft-glow)">
+    <rect x="26" y="30" width="18" height="68" rx="9" />
+    <rect x="55" y="30" width="18" height="68" rx="9" />
+    <rect x="84" y="30" width="18" height="68" rx="9" />
+  </g>
+
+  <!-- Main bars -->
+  <g>
+    <rect x="26" y="30" width="18" height="68" rx="9" />
+    <rect x="55" y="30" width="18" height="68" rx="9" />
+    <rect x="84" y="30" width="18" height="68" rx="9" />
+  </g>
+</svg>

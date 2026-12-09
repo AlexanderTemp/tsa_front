@@ -1,0 +1,18 @@
+{
+  "name": "Frontend ADAS 3",
+  "short_name": "ADAS 3",
+  "description": "Base React + Vite + Hono enfocada en features, server actions y agentes AI.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F4F6F8",
+  "theme_color": "#F4F6F8",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "16x16 32x32",
+      "type": "image/x-icon"
+    }
+  ]
+}

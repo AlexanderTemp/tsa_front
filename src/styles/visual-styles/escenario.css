@@ -1,0 +1,215 @@
+[data-style="escenario"] {
+  --shell-background: var(--escenario-shell);
+  --panel-background: var(--background);
+  --panel-radius: 1.25rem;
+
+  --radius: 0.625rem;
+  --field-radius: 0.625rem;
+  --button-radius: 9999px;
+  --card-radius: 1rem;
+  --modal-radius: var(--panel-radius);
+  --card-border: transparent;
+
+  --app-font-features: "cv01", "cv05", "cv09", "cv11", "ss03", "ss07";
+  --app-tracking: -0.01em;
+  --heading-weight: 600;
+  --heading-tracking: -0.045em;
+
+  --glow-a: transparent;
+  --surface-shadow-0: none;
+  --surface-shadow: none;
+  --panel-shadow: none;
+  --field-shadow: none;
+  /* Sombra vacía en lugar de `none`: va en una lista junto al halo de foco y de error. */
+  --field-inset-shadow: 0 0 0 0 transparent;
+  --field-focus-glow: 0 0 0 1px var(--accent), 0 0 0 4px color-mix(in oklab, var(--accent) 15%, transparent);
+}
+
+[data-style="escenario"].light,
+[data-style="escenario"][data-theme="light"] {
+  --escenario-shell: #f3f3f3;
+  --primary-button: #111111;
+  --primary-button-hover: #333333;
+  --primary-button-foreground: #fdfdfd;
+  --escenario-tab: #fdfdfd;
+  --escenario-tooltip: #111111;
+  --escenario-tooltip-foreground: #fdfdfd;
+
+  --background: #fdfdfd;
+  --foreground: #111111;
+  --content1: #f3f3f3;
+  --content2: #ebebeb;
+  --content3: #e0e0e0;
+  --content4: #d6d6d6;
+  --overlay: #fdfdfd;
+  --muted: #666666;
+  --default: #ebebeb;
+  --default-foreground: var(--foreground);
+  --field-background: #fdfdfd;
+  --field-foreground: var(--foreground);
+  --field-placeholder: #858585;
+  --field-border: #d1d1d1;
+  --border: rgb(0 0 0 / 0.08);
+  --separator: rgb(0 0 0 / 0.05);
+  --scrollbar: #cccccc;
+
+  --panel-border: rgb(0 0 0 / 0.05);
+  --surface-shadow-1: 0 10px 30px -12px oklch(0.2 0 0 / 0.18);
+  --surface-shadow-2: 0 18px 44px -16px oklch(0.2 0 0 / 0.24);
+  --overlay-shadow: 0 0 0 1px var(--border), 0 10px 30px -6px oklch(0.2 0 0 / 0.18);
+}
+
+[data-style="escenario"].dark,
+[data-style="escenario"][data-theme="dark"] {
+  --escenario-shell: #090909;
+  --primary-button: #fafafa;
+  --primary-button-hover: #e0e0e0;
+  --primary-button-foreground: #0c0c0c;
+  --escenario-tab: #262626;
+  --escenario-tooltip: #262626;
+  --escenario-tooltip-foreground: #fafafa;
+
+  --background: #0c0c0c;
+  --foreground: #fafafa;
+  --content1: #141414;
+  --content2: #1c1c1c;
+  --content3: #262626;
+  --content4: #333333;
+  --overlay: #141414;
+  --muted: #999999;
+  --default: #141414;
+  --default-foreground: var(--foreground);
+  --field-background: #1c1c1c;
+  --field-foreground: var(--foreground);
+  --field-placeholder: #7a7a7a;
+  --field-border: #333333;
+  --border: rgb(255 255 255 / 0.1);
+  --separator: rgb(255 255 255 / 0.06);
+  --scrollbar: #333333;
+
+  --panel-border: #1a1a1a;
+  --surface-shadow-1: inset 0 0.5px 0 0 rgb(255 255 255 / 0.1), 0 10px 30px 0 rgb(0 0 0 / 0.25);
+  --surface-shadow-2: inset 0 0.5px 0 0 rgb(255 255 255 / 0.12), 0 18px 44px -8px rgb(0 0 0 / 0.4);
+  --overlay-shadow: 0 0 0 1px var(--border), inset 0 0.5px 0 0 rgb(255 255 255 / 0.1), 0 10px 30px 0 rgb(0 0 0 / 0.35);
+}
+
+[data-style="escenario"] .traditional-sidebar {
+  --sidebar-muted: var(--muted);
+  --sidebar-icon: var(--muted);
+  --sidebar-item-radius: 0.75rem;
+  --sidebar-hover-bg: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --sidebar-active-bg: color-mix(in oklab, var(--foreground) 9%, transparent);
+  --sidebar-active-fg: var(--foreground);
+  --sidebar-active-icon: var(--foreground);
+  --sidebar-active-shadow: none;
+  --sidebar-search-bg: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --sidebar-search-border: transparent;
+  --sidebar-search-border-hover: color-mix(in oklab, var(--foreground) 18%, transparent);
+}
+
+[data-style="escenario"] .app-headbar .headbar-action:not(.headbar-avatar-trigger) {
+  border-radius: 9999px;
+}
+
+[data-style="escenario"] .page-header__title {
+  font-size: 2rem;
+  line-height: 2.25rem;
+}
+
+[data-style="escenario"] .card[data-hovered="true"],
+[data-style="escenario"] .card[data-card-state="hovered"],
+[data-style="escenario"] .card[data-pressable="true"]:hover,
+[data-style="escenario"] .card[data-interactive="true"]:hover,
+[data-style="escenario"] .card[role="button"]:hover {
+  background: var(--content2);
+  border-color: transparent;
+}
+
+[data-style="escenario"] .table__column {
+  background: transparent;
+  font-size: 0.8125rem;
+  letter-spacing: var(--app-tracking);
+  text-transform: none;
+}
+
+[data-style="escenario"] .tabs:not(.tabs--secondary) > .tabs__list-container,
+[data-style="escenario"] .tabs:not(.tabs--secondary) > .tabs__list-container .tabs__list,
+[data-style="escenario"] .tabs:not(.tabs--secondary) .tabs__tab,
+[data-style="escenario"] .tabs:not(.tabs--secondary) .tabs__indicator {
+  border-radius: 9999px;
+}
+
+[data-style="escenario"] .tabs:not(.tabs--secondary) > .tabs__list-container .tabs__list {
+  border-color: transparent;
+}
+
+[data-style="escenario"] .tabs:not(.tabs--secondary) .tabs__indicator {
+  border-color: transparent;
+  background-color: var(--escenario-tab);
+  box-shadow: 0 1px 2px 0 oklch(0.08 0 0 / 0.16);
+}
+
+[data-style="escenario"]
+  :is(
+    .popover,
+    .select__popover,
+    .combo-box__popover,
+    .autocomplete__popover,
+    .dropdown__popover,
+    .date-picker__popover,
+    .date-range-picker__popover,
+    .color-picker__popover,
+    .toast
+  ) {
+  border-radius: 0.875rem;
+}
+
+[data-style="escenario"] :is(.menu-item, .list-box-item, .dropdown-item) {
+  border-radius: 0.625rem;
+}
+
+[data-style="escenario"] .alert {
+  padding: 1rem 1.125rem;
+  border-color: transparent;
+  border-radius: var(--card-radius);
+  background: color-mix(in oklab, var(--alert-tone) 9%, var(--content1));
+}
+
+[data-style="escenario"] :is(.alert__indicator, .toast__indicator) {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: -0.25rem;
+  background-color: color-mix(in oklab, var(--alert-tone, var(--toast-tone)) 16%, transparent);
+}
+
+[data-style="escenario"] .app-tooltip {
+  border-color: var(--escenario-tooltip);
+  border-radius: var(--radius);
+  background: var(--escenario-tooltip);
+  color: var(--escenario-tooltip-foreground);
+}
+
+[data-style="escenario"] :is(.app-tooltip [data-slot="overlay-arrow"], .app-tooltip__arrow) {
+  fill: var(--escenario-tooltip);
+  stroke: var(--escenario-tooltip);
+}
+
+[data-style="escenario"] .app-tooltip__shortcut {
+  border-color: rgb(255 255 255 / 0.2);
+  background: rgb(255 255 255 / 0.1);
+  color: inherit;
+}
+
+[data-style="escenario"] .pagination__link[data-active="true"] {
+  --pagination-link-bg: color-mix(in oklab, var(--foreground) 9%, transparent);
+  --pagination-link-bg-hover: color-mix(in oklab, var(--foreground) 9%, transparent);
+  --pagination-link-bg-pressed: color-mix(in oklab, var(--foreground) 9%, transparent);
+  --pagination-link-fg: var(--foreground);
+  box-shadow: none;
+}
+
+[data-style="escenario"] .app-profile-cover {
+  background:
+    radial-gradient(75% 150% at 18% 110%, var(--accent), transparent 65%),
+    radial-gradient(65% 130% at 88% -15%, var(--secondary), transparent 62%), color-mix(in oklab, var(--accent) 40%, var(--content1));
+}

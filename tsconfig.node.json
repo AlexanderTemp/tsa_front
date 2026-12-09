@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+    "lib": ["ES2023"],
+    "moduleDetection": "force"
+  },
+  "include": ["vite.config.ts", "tsup.config.ts", "playwright.config.ts"]
+}

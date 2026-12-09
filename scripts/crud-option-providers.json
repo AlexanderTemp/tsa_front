@@ -1,0 +1,6 @@
+{
+  "/users": {
+    "module": "src/features/admin/lib/user-role-options.ts",
+    "catalogs": ["roleIds"]
+  }
+}

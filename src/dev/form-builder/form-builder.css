@@ -1,0 +1,28 @@
+.dev-code {
+  color: var(--foreground);
+}
+
+.dev-code .hljs-comment {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.dev-code :is(.hljs-keyword, .hljs-built_in, .hljs-meta) {
+  color: color-mix(in oklab, var(--accent) 78%, var(--foreground));
+}
+
+.dev-code :is(.hljs-string, .hljs-regexp) {
+  color: color-mix(in oklab, var(--success) 70%, var(--foreground));
+}
+
+.dev-code :is(.hljs-number, .hljs-literal) {
+  color: color-mix(in oklab, var(--warning) 70%, var(--foreground));
+}
+
+.dev-code :is(.hljs-title, .hljs-title.function_, .hljs-attr) {
+  color: color-mix(in oklab, var(--secondary) 70%, var(--foreground));
+}
+
+.dev-code :is(.hljs-tag, .hljs-name) {
+  color: color-mix(in oklab, var(--danger) 55%, var(--foreground));
+}

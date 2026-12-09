@@ -1,0 +1,360 @@
+/*
+ * Tipografía para contenido Markdown: la usan el componente Markdown y el editor de texto enriquecido,
+ * así lo que se escribe se ve igual que lo que se publica. Hereda el tamaño de fuente del contenedor;
+ * en @layer components para que las utilidades de Tailwind puedan ajustarla.
+ */
+@layer components {
+  .markdown {
+    color: var(--foreground);
+    line-height: 1.65;
+    overflow-wrap: break-word;
+  }
+
+  .markdown :where(p, ul, ol, blockquote, pre, table, figure, hr, .markdown-code, .markdown-table, .tableWrapper) {
+    margin-block: 0.85em;
+  }
+
+  .markdown > :first-child {
+    margin-top: 0;
+  }
+
+  .markdown > :last-child {
+    margin-bottom: 0;
+  }
+
+  .markdown :where(h1, h2, h3, h4, h5, h6) {
+    margin-block: 1.6em 0.5em;
+    color: var(--foreground);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    scroll-margin-top: 5rem;
+  }
+
+  .markdown :where(h1) {
+    font-size: 1.75em;
+    letter-spacing: -0.02em;
+  }
+
+  .markdown :where(h2) {
+    font-size: 1.375em;
+  }
+
+  .markdown :where(h3) {
+    font-size: 1.125em;
+  }
+
+  .markdown :where(h4, h5, h6) {
+    font-size: 1em;
+  }
+
+  .markdown :where(h5, h6) {
+    color: var(--muted);
+  }
+
+  .markdown :where(strong, b) {
+    font-weight: 600;
+  }
+
+  .markdown :where(a) {
+    color: var(--link, var(--accent));
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+    transition: text-decoration-color 150ms ease-out;
+  }
+
+  .markdown :where(a:hover) {
+    text-decoration-color: currentColor;
+  }
+
+  .markdown :where(a:focus-visible) {
+    border-radius: 2px;
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .markdown :where(ul, ol) {
+    padding-inline-start: 1.5em;
+  }
+
+  .markdown :where(ul) {
+    list-style-type: disc;
+  }
+
+  .markdown :where(ul ul) {
+    list-style-type: circle;
+  }
+
+  .markdown :where(ol) {
+    list-style-type: decimal;
+  }
+
+  .markdown :where(li) {
+    margin-block: 0.3em;
+    padding-inline-start: 0.2em;
+  }
+
+  .markdown :where(li > :is(ul, ol)) {
+    margin-block: 0.3em;
+  }
+
+  .markdown :where(li > p) {
+    margin-block: 0.4em;
+  }
+
+  .markdown :where(li)::marker {
+    color: var(--muted);
+  }
+
+  .markdown :where(ul.contains-task-list) {
+    padding-inline-start: 0.25em;
+    list-style: none;
+  }
+
+  .markdown :where(.task-list-item input[type="checkbox"]) {
+    margin-inline-end: 0.5em;
+    vertical-align: -0.1em;
+    accent-color: var(--accent);
+  }
+
+  .markdown :where(blockquote) {
+    padding: 0.75em 1em;
+    border-radius: calc(var(--radius) * 1.5);
+    background-color: color-mix(in oklab, var(--default) 55%, transparent);
+    color: var(--muted);
+  }
+
+  .markdown :where(blockquote > :first-child) {
+    margin-top: 0;
+  }
+
+  .markdown :where(blockquote > :last-child) {
+    margin-bottom: 0;
+  }
+
+  .markdown :where(code) {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.875em;
+  }
+
+  .markdown :where(:not(pre) > code) {
+    padding: 0.15em 0.4em;
+    border-radius: 0.375em;
+    background-color: color-mix(in oklab, var(--default) 70%, transparent);
+    overflow-wrap: anywhere;
+  }
+
+  .markdown :where(pre) {
+    padding: 0.85em 1em;
+    overflow-x: auto;
+    border: 1px solid var(--separator);
+    border-radius: calc(var(--radius) * 1.5);
+    background-color: var(--surface-secondary, var(--default));
+    font-size: 0.875em;
+    line-height: 1.6;
+    tab-size: 2;
+  }
+
+  .markdown :where(pre code) {
+    font-size: inherit;
+  }
+
+  .markdown :where(hr) {
+    border: 0;
+    border-top: 1px solid var(--separator);
+    margin-block: 1.75em;
+  }
+
+  .markdown :where(img) {
+    max-width: 100%;
+    height: auto;
+    border-radius: calc(var(--radius) * 1.5);
+  }
+
+  /* Mismo aspecto que DataTable con variant="secondary" (heroui.css): cabecera como barra redondeada sobre
+     un fondo apenas más hundido que la card. `.tableWrapper` es el contenedor de Tiptap. */
+  .markdown :where(.markdown-table, .tableWrapper) {
+    overflow-x: auto;
+    border-radius: var(--radius);
+    background-color: color-mix(in oklab, var(--content1) 94%, var(--background) 6%);
+  }
+
+  .markdown :where(.markdown-table, .tableWrapper) > :where(table) {
+    margin: 0;
+  }
+
+  .markdown :where(table) {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.9375em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .markdown :where(th, td) {
+    padding: 0.7em 1.1em;
+    border-bottom: 1px solid var(--separator);
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  .markdown :where(th) {
+    position: relative;
+    padding-block: 0.65em;
+    border-bottom: 0;
+    background-color: color-mix(in oklab, var(--content2) 88%, var(--background) 12%);
+    color: var(--muted);
+    font-size: 0.92em;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .markdown :where(th:first-child) {
+    border-start-start-radius: var(--radius);
+    border-end-start-radius: var(--radius);
+  }
+
+  .markdown :where(th:last-child) {
+    border-start-end-radius: var(--radius);
+    border-end-end-radius: var(--radius);
+  }
+
+  .markdown :where(th:not(:last-child))::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 0;
+    top: 50%;
+    width: 1px;
+    height: 1rem;
+    translate: 0 -50%;
+    background-color: var(--separator);
+    pointer-events: none;
+  }
+
+  .markdown :where(tr:last-child > td) {
+    border-bottom: 0;
+  }
+
+  @media (hover: hover) {
+    .markdown :where(tr:hover > td) {
+      background-color: color-mix(in oklab, var(--content2) 64%, transparent);
+    }
+  }
+
+  .markdown :where(.markdown-code) {
+    overflow: hidden;
+    border: 1px solid var(--separator);
+    border-radius: calc(var(--radius) * 1.5);
+    background-color: var(--surface-secondary, var(--default));
+  }
+
+  .markdown :where(.markdown-code pre) {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .markdown-code__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.25rem 0.25rem 0.25rem 1rem;
+    border-bottom: 1px solid var(--separator);
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+
+  .markdown :where(.hljs-comment, .hljs-quote) {
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .markdown :where(.hljs-keyword, .hljs-built_in, .hljs-meta, .hljs-selector-tag) {
+    color: color-mix(in oklab, var(--accent) 78%, var(--foreground));
+  }
+
+  .markdown :where(.hljs-string, .hljs-regexp, .hljs-addition) {
+    color: color-mix(in oklab, var(--success) 70%, var(--foreground));
+  }
+
+  .markdown :where(.hljs-number, .hljs-literal, .hljs-symbol) {
+    color: color-mix(in oklab, var(--warning) 70%, var(--foreground));
+  }
+
+  .markdown :where(.hljs-title, .hljs-attr, .hljs-attribute, .hljs-variable, .hljs-property) {
+    color: color-mix(in oklab, var(--secondary) 70%, var(--foreground));
+  }
+
+  .markdown :where(.hljs-tag, .hljs-name, .hljs-deletion) {
+    color: color-mix(in oklab, var(--danger) 60%, var(--foreground));
+  }
+
+  .rich-text-editor__content {
+    outline: none;
+  }
+
+  .rich-text-editor__content :where(p.is-editor-empty:first-child)::before {
+    content: attr(data-placeholder);
+    float: inline-start;
+    height: 0;
+    color: var(--field-placeholder, var(--muted));
+    pointer-events: none;
+  }
+
+  .rich-text-editor__content :where(.ProseMirror-selectednode) {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .rich-text-editor__content :where(ul[data-type="taskList"]) {
+    padding-inline-start: 0.25em;
+    list-style: none;
+  }
+
+  .rich-text-editor__content :where(ul[data-type="taskList"] > li) {
+    display: flex;
+    gap: 0.5em;
+  }
+
+  .rich-text-editor__content :where(ul[data-type="taskList"] > li > label) {
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: 1.65em;
+    user-select: none;
+  }
+
+  .rich-text-editor__content :where(ul[data-type="taskList"] > li > label > input) {
+    margin: 0;
+    accent-color: var(--accent);
+  }
+
+  .rich-text-editor__content :where(ul[data-type="taskList"] > li > div) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .rich-text-editor__content :where(ul[data-type="taskList"] > li > div > p) {
+    margin-block: 0;
+  }
+
+  .rich-text-editor__content :where(ul[data-type="taskList"] > li > div > ul) {
+    margin-block: 0.3em;
+  }
+
+  .rich-text-editor__content :where(th, td) > :where(p) {
+    margin: 0;
+  }
+
+  .rich-text-editor__content :where(.selectedCell) {
+    background-color: color-mix(in oklab, var(--accent) 12%, transparent);
+  }
+}

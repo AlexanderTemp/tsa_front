@@ -1,0 +1,16 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/app/shell-panel.ts",
+    "scripts/vite/dev-tools-handlers.ts",
+    "tests/fixtures/signing-context.ts",
+    "tests/server/fixtures/action-signature-policy.ts"
+  ],
+  "project": ["{src,server,shared,scripts,tests,e2e}/**/*.{ts,tsx,css}"],
+  "ignoreDependencies": ["@import-meta-env/cli"],
+  "ignoreIssues": {
+    "server/generated/nbase-api.d.ts": ["types"],
+    "shared/schemas/admin/{parameter,role,user}-form.schema.ts": ["exports"],
+    "shared/schemas/settings/change-password-form.schema.ts": ["exports", "types"]
+  }
+}

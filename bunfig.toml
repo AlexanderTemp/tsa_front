@@ -1,0 +1,3 @@
+[test]
+# El orden importa: primero se registra el DOM (happy-dom) y luego Testing Library.
+preload = ["./tests/setup/register-dom.ts", "./tests/setup/testing-library.ts"]

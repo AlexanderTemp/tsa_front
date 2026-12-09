@@ -1,0 +1,245 @@
+[data-style="estudio"] {
+  --shell-background: var(--estudio-sidebar);
+  --panel-background: var(--background);
+  --panel-radius: 0;
+
+  --radius: 0.125rem;
+  --field-radius: 0.125rem;
+  --card-radius: 0.25rem;
+  --modal-radius: 0.375rem;
+
+  --app-font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", system-ui, "Ubuntu", "Droid Sans", "Inter Variable", sans-serif;
+  --app-font-features: normal;
+  --heading-tracking: 0;
+  --font-mono: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", "Geist Mono Variable", monospace;
+
+  --glow-a: transparent;
+  --surface-shadow-0: none;
+  --surface-shadow-1: none;
+  --surface-shadow-2: none;
+  --surface-shadow: none;
+  --panel-shadow: none;
+  --field-shadow: none;
+  /* Sombra vacía en lugar de `none`: va en una lista junto al halo de foco y de error. */
+  --field-inset-shadow: 0 0 0 0 transparent;
+  --field-border-focus: var(--accent);
+  --field-focus-glow: 0 0 0 0 transparent;
+}
+
+[data-style="estudio"].light,
+[data-style="estudio"][data-theme="light"] {
+  --estudio-sidebar: #f8f8f8;
+  --estudio-widget-border: #c8c8c8;
+
+  --background: #fdfdfd;
+  --foreground: #3b3b3b;
+  --content1: #f8f8f8;
+  --content2: #efefef;
+  --content3: #e5e5e5;
+  --content4: #d9d9d9;
+  --overlay: #fdfdfd;
+  --muted: #6e6e6e;
+  --default: #e5e5e5;
+  --default-foreground: #3b3b3b;
+  --field-background: #fdfdfd;
+  --field-foreground: var(--foreground);
+  --field-placeholder: #767676;
+  --field-border: #cecece;
+  --border: #dcdcdc;
+  --separator: #e5e5e5;
+  --scrollbar: rgb(100 100 100 / 0.4);
+  --panel-border: #e5e5e5;
+  --overlay-shadow: 0 0 0 1px var(--estudio-widget-border), 0 2px 8px 0 rgb(0 0 0 / 0.16);
+}
+
+[data-style="estudio"].dark,
+[data-style="estudio"][data-theme="dark"] {
+  --estudio-sidebar: #181818;
+  --estudio-widget-border: #454545;
+
+  --background: #1f1f1f;
+  --foreground: #cccccc;
+  --content1: #252526;
+  --content2: #2d2d2d;
+  --content3: #37373d;
+  --content4: #3f3f46;
+  --overlay: #252526;
+  --muted: #9d9d9d;
+  --default: #313131;
+  --default-foreground: #cccccc;
+  --field-background: #313131;
+  --field-foreground: var(--foreground);
+  --field-placeholder: #989898;
+  --field-border: #3c3c3c;
+  --border: #363636;
+  --separator: #2b2b2b;
+  --scrollbar: rgb(121 121 121 / 0.4);
+  --panel-border: #2b2b2b;
+  --overlay-shadow: 0 0 0 1px var(--estudio-widget-border), 0 2px 8px 0 rgb(0 0 0 / 0.36);
+}
+
+[data-style="estudio"] .traditional-sidebar {
+  --sidebar-muted: var(--foreground);
+  --sidebar-icon: var(--muted);
+  --sidebar-item-radius: 0;
+  --sidebar-hover-bg: color-mix(in oklab, var(--foreground) 7%, transparent);
+  --sidebar-active-bg: color-mix(in oklab, var(--accent) 26%, transparent);
+  --sidebar-active-fg: var(--foreground);
+  --sidebar-active-icon: var(--foreground);
+  --sidebar-active-shadow: none;
+  --sidebar-search-bg: var(--field-background);
+  --sidebar-search-border: var(--field-border);
+  --sidebar-search-border-hover: var(--field-border);
+}
+
+[data-style="estudio"] .sidebar-item {
+  min-height: 1.5rem;
+  padding-block: 0.125rem;
+}
+
+[data-style="estudio"] .sidebar-search {
+  border-radius: 0.375rem;
+}
+
+[data-style="estudio"] .sidebar-group-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+[data-style="estudio"] .sidebar-group-label > span:last-child {
+  order: -1;
+  opacity: 1;
+}
+
+[data-style="estudio"] :is(.button--secondary, .button--tertiary) {
+  --button-fg: var(--default-foreground);
+}
+
+[data-style="estudio"] .tabs:not(.tabs--secondary) > .tabs__list-container {
+  border-bottom: 1px solid var(--separator);
+  border-radius: 0;
+  background: var(--estudio-sidebar);
+}
+
+[data-style="estudio"] .tabs:not(.tabs--secondary) > .tabs__list-container .tabs__list {
+  padding: 0;
+  border-color: transparent;
+  border-radius: 0;
+  background: transparent;
+}
+
+[data-style="estudio"] .tabs:not(.tabs--secondary) .tabs__tab {
+  border-radius: 0;
+}
+
+[data-style="estudio"] .tabs:not(.tabs--secondary) .tabs__indicator {
+  border: 0;
+  border-radius: 0;
+  background-color: var(--background);
+  box-shadow:
+    inset 0 1px 0 0 var(--accent),
+    1px 0 0 0 var(--separator),
+    -1px 0 0 0 var(--separator);
+}
+
+[data-style="estudio"] .table-root--primary {
+  box-shadow: none;
+}
+
+[data-style="estudio"] .table__header {
+  border-bottom-color: var(--estudio-widget-border);
+}
+
+[data-style="estudio"] .table__column {
+  background: transparent;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+[data-style="estudio"] .table__row:nth-child(even) .table__cell {
+  background-color: color-mix(in oklab, var(--foreground) 4%, transparent);
+}
+
+/* Radios concéntricos: el del ítem es el del menú menos su relleno de 4 px. */
+[data-style="estudio"]
+  :is(
+    .popover,
+    .select__popover,
+    .combo-box__popover,
+    .autocomplete__popover,
+    .dropdown__popover,
+    .date-picker__popover,
+    .date-range-picker__popover,
+    .color-picker__popover,
+    .toast
+  ) {
+  border-color: var(--estudio-widget-border);
+  border-radius: 0.375rem;
+}
+
+[data-style="estudio"] :is(.menu-item, .list-box-item, .dropdown-item) {
+  border-radius: 0.125rem;
+}
+
+[data-style="estudio"] .dropdown-item-icon {
+  background: transparent;
+}
+
+[data-style="estudio"] :is(.menu-item, .list-box-item):is([data-hovered="true"], [data-focus-visible="true"]),
+[data-style="estudio"] .dropdown-item:is(:hover, :focus-visible) {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+[data-style="estudio"] :is(.menu-item--danger, .list-box-item--danger):is([data-hovered="true"], [data-focus-visible="true"]),
+[data-style="estudio"] .dropdown-item[data-danger]:is(:hover, :focus-visible) {
+  background-color: var(--danger);
+  color: var(--danger-foreground);
+}
+
+[data-style="estudio"] :is(.menu-item, .list-box-item):is([data-hovered="true"], [data-focus-visible="true"]) *,
+[data-style="estudio"] .dropdown-item:is(:hover, :focus-visible) * {
+  color: inherit;
+}
+
+[data-style="estudio"] .app-tooltip {
+  border-color: var(--estudio-widget-border);
+  border-radius: 0.1875rem;
+  background: var(--overlay);
+}
+
+[data-style="estudio"] :is(.app-tooltip [data-slot="overlay-arrow"], .app-tooltip__arrow) {
+  fill: var(--overlay);
+  stroke: var(--estudio-widget-border);
+}
+
+[data-style="estudio"] *::-webkit-scrollbar-thumb {
+  border: 0;
+  border-radius: 0;
+}
+
+[data-style="estudio"] .alert {
+  --alert-title-color: var(--foreground);
+  border-color: var(--estudio-widget-border);
+  border-radius: var(--card-radius);
+  background: var(--overlay);
+}
+
+[data-style="estudio"] .toast__title {
+  color: var(--foreground);
+}
+
+[data-style="estudio"] .pagination__link[data-active="true"] {
+  --pagination-link-bg: color-mix(in oklab, var(--accent) 26%, transparent);
+  --pagination-link-bg-hover: color-mix(in oklab, var(--accent) 26%, transparent);
+  --pagination-link-bg-pressed: color-mix(in oklab, var(--accent) 26%, transparent);
+  --pagination-link-fg: var(--foreground);
+  box-shadow: none;
+}
+
+[data-style="estudio"] .app-profile-cover {
+  background: color-mix(in oklab, var(--accent) 16%, var(--estudio-sidebar));
+}

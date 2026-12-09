@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "feature": "timestamp",
+  "name": "plan",
+  "title": "Plan",
+  "submitLabel": "Guardar",
+  "action": {
+    "enabled": false,
+    "source": "example",
+    "name": "submit-plan",
+    "access": "protected",
+    "roles": [],
+    "permissions": []
+  },
+  "items": [
+    {
+      "id": "code",
+      "name": "code",
+      "label": "Código",
+      "span": {
+        "base": 12
+      },
+      "required": true,
+      "kind": "text",
+      "inputType": "text",
+      "placeholder": "BASICO",
+      "defaultValue": "",
+      "trim": true,
+      "pattern": {
+        "source": "^[A-Z0-9][A-Z0-9_-]{0,49}$",
+        "message": "Debe contener solo mayúsculas, dígitos, \"_\" o \"-\"."
+      }
+    },
+    {
+      "id": "name",
+      "name": "name",
+      "label": "Nombre",
+      "span": {
+        "base": 12
+      },
+      "required": true,
+      "kind": "text",
+      "inputType": "text",
+      "placeholder": "Plan básico",
+      "defaultValue": "",
+      "trim": true,
+      "maxLength": 100
+    },
+    {
+      "id": "description",
+      "name": "description",
+      "label": "Descripción",
+      "span": {
+        "base": 12
+      },
+      "required": false,
+      "kind": "text",
+      "inputType": "text",
+      "defaultValue": "",
+      "trim": true,
+      "maxLength": 255
+    },
+    {
+      "id": "monthlyQuota",
+      "name": "monthlyQuota",
+      "label": "Cuota mensual",
+      "span": {
+        "base": 12,
+        "md": 6
+      },
+      "required": true,
+      "kind": "number",
+      "defaultValue": null,
+      "integer": false,
+      "min": 0
+    },
+    {
+      "id": "ratePerMinute",
+      "name": "ratePerMinute",
+      "label": "Solicitudes por minuto",
+      "span": {
+        "base": 12,
+        "md": 6
+      },
+      "required": true,
+      "kind": "number",
+      "defaultValue": null,
+      "integer": false,
+      "min": 0
+    },
+    {
+      "id": "durationMonths",
+      "name": "durationMonths",
+      "label": "Duración en meses",
+      "span": {
+        "base": 12,
+        "md": 6
+      },
+      "required": true,
+      "kind": "number",
+      "defaultValue": null,
+      "integer": false,
+      "min": 1,
+      "max": 60
+    }
+  ],
+  "rules": []
+}

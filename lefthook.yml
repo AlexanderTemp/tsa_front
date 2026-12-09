@@ -1,0 +1,16 @@
+# Git hooks del proyecto. Se instalan con `bunx lefthook install`
+# (automático tras `bun install` gracias al script "prepare").
+
+pre-commit:
+  parallel: true
+  commands:
+    biome:
+      glob: "*.{js,jsx,ts,tsx,json,jsonc,css}"
+      run: bunx biome check --no-errors-on-unmatched {staged_files}
+
+pre-push:
+  commands:
+    types:
+      run: bun run check:types
+    tests:
+      run: bun run test:quick

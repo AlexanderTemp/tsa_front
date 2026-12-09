@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "feature": "admin",
+  "name": "user",
+  "title": "Usuario",
+  "submitLabel": "Crear usuario",
+  "action": {
+    "enabled": false,
+    "source": "example",
+    "name": "submit-user",
+    "access": "protected",
+    "roles": [],
+    "permissions": []
+  },
+  "items": [
+    {
+      "id": "account",
+      "kind": "section",
+      "title": "Cuenta"
+    },
+    {
+      "id": "email",
+      "name": "email",
+      "label": "Correo electrónico",
+      "span": {
+        "base": 12,
+        "md": 6
+      },
+      "required": true,
+      "kind": "text",
+      "inputType": "email",
+      "defaultValue": "",
+      "trim": true,
+      "autoComplete": "off",
+      "maxLength": 255
+    },
+    {
+      "id": "password",
+      "name": "password",
+      "label": "Contraseña",
+      "description": "Opcional. Sin contraseña, la cuenta ingresa solo con Ciudadanía Digital.",
+      "span": {
+        "base": 12,
+        "md": 6
+      },
+      "required": false,
+      "screenControl": true,
+      "kind": "password",
+      "autoComplete": "new-password",
+      "backendPolicy": true
+    },
+    {
+      "id": "roleIds",
+      "name": "roleIds",
+      "label": "Roles",
+      "span": {
+        "base": 12
+      },
+      "required": true,
+      "requiredMessage": "Selecciona al menos un rol.",
+      "kind": "checkboxGroup",
+      "screenOptions": {
+        "valueFormat": "uuid"
+      },
+      "options": [
+        {
+          "value": "9de45f1b-4896-4d90-bec1-6d097507ff87",
+          "label": "Administrador",
+          "description": "ADMINISTRADOR"
+        },
+        {
+          "value": "c24703a5-b398-4c1d-8e51-bc8328fb9e7c",
+          "label": "Usuario",
+          "description": "USUARIO"
+        }
+      ],
+      "defaultValue": []
+    },
+    {
+      "id": "personal",
+      "kind": "section",
+      "title": "Datos personales"
+    },
+    {
+      "id": "givenNames",
+      "name": "givenNames",
+      "label": "Nombres",
+      "span": {
+        "base": 12,
+        "md": 4
+      },
+      "required": false,
+      "screenControl": true,
+      "kind": "text",
+      "inputType": "text",
+      "defaultValue": "",
+      "trim": true,
+      "maxLength": 100
+    },
+    {
+      "id": "firstSurname",
+      "name": "firstSurname",
+      "label": "Primer apellido",
+      "span": {
+        "base": 12,
+        "md": 4
+      },
+      "required": false,
+      "screenControl": true,
+      "kind": "text",
+      "inputType": "text",
+      "defaultValue": "",
+      "trim": true,
+      "maxLength": 100
+    },
+    {
+      "id": "secondSurname",
+      "name": "secondSurname",
+      "label": "Segundo apellido",
+      "span": {
+        "base": 12,
+        "md": 4
+      },
+      "required": false,
+      "screenControl": true,
+      "kind": "text",
+      "inputType": "text",
+      "defaultValue": "",
+      "trim": true,
+      "maxLength": 100
+    },
+    {
+      "id": "documentType",
+      "name": "documentType",
+      "label": "Tipo de documento",
+      "span": {
+        "base": 12,
+        "md": 4
+      },
+      "required": false,
+      "kind": "select",
+      "parameterOptions": {
+        "group": "DOCUMENT_TYPE",
+        "maxLength": 20
+      },
+      "options": [],
+      "defaultValue": null,
+      "placeholder": "Sin documento"
+    },
+    {
+      "id": "documentNumber",
+      "name": "documentNumber",
+      "label": "Número de documento",
+      "span": {
+        "base": 12,
+        "md": 4
+      },
+      "required": false,
+      "kind": "text",
+      "inputType": "text",
+      "defaultValue": "",
+      "trim": true,
+      "uppercase": true,
+      "maxLength": 30,
+      "pattern": {
+        "source": "^[0-9A-Z]+(-[0-9A-Z]+)?$",
+        "message": "Usa el formato 1234567 o 1234567-1A."
+      }
+    },
+    {
+      "id": "birthDate",
+      "name": "birthDate",
+      "label": "Fecha de nacimiento",
+      "span": {
+        "base": 12,
+        "md": 4
+      },
+      "required": false,
+      "screenControl": true,
+      "kind": "date",
+      "maxDate": "today"
+    },
+    {
+      "id": "phone",
+      "name": "phone",
+      "label": "Teléfono",
+      "span": {
+        "base": 12,
+        "md": 6
+      },
+      "required": false,
+      "screenControl": true,
+      "kind": "text",
+      "inputType": "tel",
+      "defaultValue": "",
+      "trim": true,
+      "autoComplete": "off",
+      "maxLength": 20,
+      "pattern": {
+        "source": "^\\+?[0-9 ]{6,19}$",
+        "message": "Usa solo dígitos, espacios y un + inicial (mínimo 6)."
+      }
+    },
+    {
+      "id": "gender",
+      "name": "gender",
+      "label": "Género",
+      "span": {
+        "base": 12,
+        "md": 6
+      },
+      "required": false,
+      "kind": "select",
+      "options": [
+        {
+          "value": "FEMENINO",
+          "label": "Femenino"
+        },
+        {
+          "value": "MASCULINO",
+          "label": "Masculino"
+        },
+        {
+          "value": "OTRO",
+          "label": "Otro"
+        }
+      ],
+      "defaultValue": null,
+      "placeholder": "Sin especificar"
+    }
+  ],
+  "rules": [
+    {
+      "id": "documentNumberWithType",
+      "kind": "requiredWhen",
+      "field": "documentNumber",
+      "when": {
+        "field": "documentType",
+        "operator": "filled"
+      },
+      "message": "Completa el tipo y el número de documento, o deja ambos vacíos."
+    },
+    {
+      "id": "documentTypeWithNumber",
+      "kind": "requiredWhen",
+      "field": "documentType",
+      "when": {
+        "field": "documentNumber",
+        "operator": "filled"
+      },
+      "message": "Completa el tipo y el número de documento, o deja ambos vacíos."
+    }
+  ]
+}

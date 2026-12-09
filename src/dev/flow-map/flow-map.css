@@ -1,0 +1,39 @@
+/* El lienzo de React Flow toma los tokens del tema y del estilo visual activos en lugar de sus grises por defecto
+   (React Flow lee cada `--xy-*` y, si no está definida, cae a su `--xy-*-default`). Nodo y lienzo nunca comparten
+   color, aunque el estilo pinte sus cards igual que el fondo (Terminal, Precisión): en claro, nodos claros sobre un
+   lienzo un escalón más oscuro; en oscuro, nodos un escalón más claros que el lienzo. */
+.react-flow {
+  --flow-node-background: var(--content1);
+  --xy-background-color: var(--content2);
+  --xy-background-pattern-dots-color: color-mix(in oklab, var(--foreground) 20%, transparent);
+  --xy-edge-stroke: color-mix(in oklab, var(--muted) 65%, transparent);
+  --xy-edge-stroke-selected: var(--accent);
+  --xy-connectionline-stroke: var(--accent);
+  --xy-handle-background-color: var(--muted);
+  --xy-handle-border-color: var(--flow-node-background);
+  --xy-selection-background-color: color-mix(in oklab, var(--accent) 8%, transparent);
+  --xy-selection-border: 1px dashed color-mix(in oklab, var(--accent) 70%, transparent);
+  --xy-controls-button-background-color: var(--content1);
+  --xy-controls-button-background-color-hover: var(--content2);
+  --xy-controls-button-color: var(--foreground);
+  --xy-controls-button-color-hover: var(--foreground);
+  --xy-controls-button-border-color: var(--separator);
+  --xy-controls-box-shadow: var(--overlay-shadow);
+  --xy-edge-label-background-color: var(--content1);
+  --xy-edge-label-color: var(--foreground);
+  --xy-attribution-background-color: transparent;
+}
+
+.react-flow.dark {
+  --flow-node-background: var(--content2);
+  --xy-background-color: var(--background);
+}
+
+.react-flow__controls {
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.react-flow__attribution a {
+  color: var(--muted);
+}

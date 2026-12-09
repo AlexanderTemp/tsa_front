@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "feature": "admin",
+  "name": "parameter",
+  "title": "Paramétrica",
+  "submitLabel": "Crear paramétrica",
+  "action": {
+    "enabled": false,
+    "source": "example",
+    "name": "submit-parameter",
+    "access": "protected",
+    "roles": [],
+    "permissions": []
+  },
+  "items": [
+    {
+      "id": "group",
+      "name": "group",
+      "label": "Grupo",
+      "description": "Ejemplo: DOCUMENT_TYPE.",
+      "span": {
+        "base": 12,
+        "md": 6
+      },
+      "required": true,
+      "screenControl": true,
+      "kind": "text",
+      "inputType": "text",
+      "defaultValue": "",
+      "trim": true,
+      "uppercase": true,
+      "maxLength": 50,
+      "pattern": {
+        "source": "^[A-Z0-9][A-Z0-9_-]{0,49}$",
+        "message": "Usa hasta 50 mayúsculas, dígitos, \"_\" o \"-\"."
+      }
+    },
+    {
+      "id": "code",
+      "name": "code",
+      "label": "Código",
+      "description": "Único en el grupo. Ejemplo: CI.",
+      "span": {
+        "base": 12,
+        "md": 6
+      },
+      "required": true,
+      "screenControl": true,
+      "kind": "text",
+      "inputType": "text",
+      "defaultValue": "",
+      "trim": true,
+      "uppercase": true,
+      "maxLength": 50,
+      "pattern": {
+        "source": "^[A-Z0-9][A-Z0-9_-]{0,49}$",
+        "message": "Usa hasta 50 mayúsculas, dígitos, \"_\" o \"-\"."
+      }
+    },
+    {
+      "id": "name",
+      "name": "name",
+      "label": "Nombre",
+      "span": {
+        "base": 12
+      },
+      "required": true,
+      "kind": "text",
+      "inputType": "text",
+      "defaultValue": "",
+      "trim": true,
+      "maxLength": 150
+    },
+    {
+      "id": "description",
+      "name": "description",
+      "label": "Descripción",
+      "span": {
+        "base": 12
+      },
+      "required": false,
+      "kind": "textarea",
+      "defaultValue": "",
+      "rows": 2,
+      "trim": true,
+      "maxLength": 255
+    },
+    {
+      "id": "sortOrder",
+      "name": "sortOrder",
+      "label": "Orden",
+      "description": "Posición dentro del grupo; los valores menores se muestran primero.",
+      "span": {
+        "base": 12,
+        "md": 6
+      },
+      "required": true,
+      "kind": "number",
+      "defaultValue": 0,
+      "integer": true,
+      "min": 0,
+      "step": 1
+    }
+  ],
+  "rules": []
+}
